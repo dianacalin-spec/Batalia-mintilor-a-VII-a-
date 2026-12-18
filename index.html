@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia lui Pitagora: Clasa a VII-a</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fundal luminos, colorat și modern (temă științifică) */
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 30%, #fce7f3 62%, #dcfce7 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        /* Forme geometrice plutitoare decorative */
+        .floating-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.42;
+            animation: floatSlow 10s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(10deg); }
+        }
+        /* Carduri tip sticlă luminoasă */
+        .bright-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 14px 32px -10px rgba(79, 70, 229, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+        }
+        /* Butoane 3D fluide */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+        /* Formatare curată pentru fracții HTML */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.2em;
+            font-size: 0.85em;
+            line-height: 1.05;
+        }
+        .frac .num {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.25em 0.1em;
+        }
+        .frac .den {
+            padding: 0.1em 0.25em 0;
+        }
+        /* Animație pop-in */
+        @keyframes popIn {
+            0% { transform: scale(0.95) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Canvas confetti */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+        /* Stiluri pentru printare Diplomă */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print, .floating-shape, #confetti-canvas {
+                display: none !important;
+            }
+            .print-diploma {
+                background: #ffffff !important;
+                border: 5px solid #4f46e5 !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                padding: 1.5rem !important;
+                margin: 0 !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Canvas Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Forme geometrice plutitoare -->
+    <div class="floating-shape w-28 h-28 rounded-full bg-gradient-to-br from-sky-300 to-cyan-200 top-20 left-[5%]" style="animation-delay: 0s;"></div>
+    <div class="floating-shape w-20 h-20 rounded-3xl bg-gradient-to-br from-fuchsia-300 to-pink-200 top-48 right-[7%] rotate-12" style="animation-delay: 1.5s;"></div>
+    <div class="floating-shape w-24 h-24 rounded-full bg-gradient-to-br from-emerald-300 to-teal-200 bottom-24 left-[9%]" style="animation-delay: 3s;"></div>
+    <div class="floating-shape w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-200 bottom-36 right-[10%] -rotate-12" style="animation-delay: 2s;"></div>
+
+    <!-- Bara de sus (Navigare & Statistici) -->
+    <header class="no-print sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="showDashboard()" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center shadow-md shadow-indigo-300/60 group-hover:scale-105 transition text-xl">
+                    🏛️
+                </div>
+                <div class="text-left">
+                    <div class="font-display font-bold text-lg sm:text-xl leading-none text-indigo-950 group-hover:text-indigo-600 transition">
+                        Academia lui Pitagora
+                    </div>
+                    <div class="text-[11px] font-bold text-indigo-500 uppercase tracking-wider mt-0.5">
+                        Radicali & Triunghiul Dreptunghic • Clasa a VII-a
+                    </div>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-sm font-bold shadow-sm" title="Serie de răspunsuri corecte consecutive">
+                    <i data-lucide="flame" class="w-4 h-4 text-orange-500 fill-orange-400"></i>
+                    <span id="hud-streak">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-200 text-amber-800 text-sm font-bold shadow-sm">
+                    <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>
+                    <span id="hud-stars">0</span>
+                    <span class="hidden sm:inline text-amber-700/80 font-semibold">stele</span>
+                </div>
+                <button onclick="showDiploma()" class="btn-3d flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-bold shadow-md shadow-indigo-200">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Diplomă</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conținut principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =====================================================
+             ECRAN 1: HARTA MISIUNILOR (DASHBOARD)
+        ====================================================== -->
+        <section id="view-dashboard" class="space-y-8 animate-pop">
+
+            <!-- Banner Bine ai revenit (dacă există progres salvat) -->
+            <div id="welcome-back-banner" class="hidden bright-card rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-gradient-to-r from-emerald-50 to-cyan-50 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-200 text-xl">
+                        👋
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-lg text-emerald-950" id="welcome-back-title">
+                            Bine ai revenit! Progresul tău este salvat.
+                        </div>
+                        <div class="text-sm text-emerald-800/80" id="welcome-back-sub">
+                            Poți continua exact de unde ai rămas.
+                        </div>
+                    </div>
+                </div>
+                <button onclick="continueWhereLeftOff()" class="btn-3d shrink-0 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold shadow-md shadow-emerald-300/60 flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+                    Continuă
+                </button>
+            </div>
+
+            <!-- Hero Card -->
+            <div class="bright-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-4 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold uppercase tracking-wider">
+                        <span>⚡</span>
+                        Explorare Științifică • 60 de Exerciții
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">
+                        Academia lui <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-fuchsia-500 to-cyan-500">Pitagora</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Stăpânește <strong class="text-indigo-700">radicalii</strong> (3 misiuni de Algebră) și <strong class="text-fuchsia-700">rezolvarea triunghiului dreptunghic</strong> (3 misiuni de Geometrie)! Progresul se salvează automat în browser.
+                    </p>
+
+                    <!-- Input Nume Elev + Butoane rapide -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <div class="relative flex-1 max-w-xs">
+                            <i data-lucide="user-circle" class="w-5 h-5 text-indigo-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="player-name-input" type="text" maxlength="30" placeholder="Scrie numele tău..."
+                                oninput="updatePlayerName(this.value)"
+                                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-2 border-indigo-200 text-slate-800 placeholder-slate-400 font-semibold focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
+                        </div>
+                        <button onclick="startFullMission()" class="btn-3d px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-display font-bold shadow-md shadow-indigo-200 flex items-center justify-center gap-2">
+                            <i data-lucide="rocket" class="w-4 h-4"></i>
+                            Misiunea Completă
+                        </button>
+                        <button onclick="startRandomChallenge()" class="btn-3d px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-display font-bold shadow-md shadow-amber-200 flex items-center justify-center gap-2">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            Provocare Aleatorie
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Statistici Globale -->
+                <div class="lg:w-80 shrink-0 p-5 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 text-white shadow-xl shadow-indigo-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-indigo-100">Progres General</span>
+                        <span id="overall-pct" class="font-display text-2xl font-bold text-amber-300">0%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white/25 rounded-full overflow-hidden">
+                        <div id="overall-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+                        <div class="bg-white/15 rounded-xl py-2 px-2">
+                            <div id="overall-solved" class="font-display font-bold text-lg">0 / 60</div>
+                            <div class="text-[11px] font-semibold text-indigo-100">Exerciții rezolvate</div>
+                        </div>
+                        <div class="bg-white/15 rounded-xl py-2 px-2">
+                            <div id="overall-missions" class="font-display font-bold text-lg">0 / 6</div>
+                            <div class="text-[11px] font-semibold text-indigo-100">Misiuni finalizate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secțiunea ALGEBRĂ -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center shadow-md text-lg">√</span>
+                        Algebră — Radicali (3 Misiuni)
+                    </h2>
+                    <button onclick="openResetModal()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 flex items-center gap-1 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Resetează progresul
+                    </button>
+                </div>
+                <div id="algebra-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Populat din JS -->
+                </div>
+            </div>
+
+            <!-- Secțiunea GEOMETRIE -->
+            <div class="space-y-4">
+                <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 to-orange-400 text-white flex items-center justify-center shadow-md text-lg">📐</span>
+                    Geometrie — Triunghiul Dreptunghic (3 Misiuni)
+                </h2>
+                <div id="geometry-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Populat din JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ECRAN 2: ARENA DE EXERCIȚII
+        ====================================================== -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="showDashboard()" class="btn-3d flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 border-slate-200 text-slate-700 font-bold text-sm shadow-sm">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Înapoi la Hartă
+                </button>
+                <div class="flex items-center gap-2">
+                    <span id="quiz-mission-badge" class="px-3.5 py-1.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm">
+                        Misiunea 1
+                    </span>
+                    <span id="quiz-counter" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-indigo-100 text-indigo-900 text-xs sm:text-sm font-bold shadow-sm">
+                        Exercițiul 1 / 10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Bară de progres -->
+            <div class="w-full h-4 bg-white/80 rounded-full overflow-hidden border-2 border-white shadow-inner">
+                <div id="quiz-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <!-- Card Exercițiu -->
+            <div class="bright-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <div id="quiz-topic" class="text-xs font-extrabold uppercase tracking-widest text-indigo-500">
+                            Algebră
+                        </div>
+                        <h3 id="quiz-prompt" class="font-display text-lg sm:text-2xl font-bold text-slate-900 mt-1">
+                            Cerința exercițiului
+                        </h3>
+                    </div>
+                    <button onclick="toggleHint()" class="btn-3d shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-800 text-xs sm:text-sm font-bold">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+                        Indiciu
+                    </button>
+                </div>
+
+                <!-- Expresia matematică -->
+                <div class="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/70 border-2 border-indigo-100 text-center shadow-inner">
+                    <div id="quiz-expression" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed break-words">
+                        <!-- Expresie -->
+                    </div>
+                </div>
+
+                <!-- Indiciu -->
+                <div id="hint-box" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-900 text-sm sm:text-base flex items-start gap-3 animate-pop">
+                    <span class="text-lg shrink-0">💡</span>
+                    <div>
+                        <span class="font-bold">Indiciu: </span>
+                        <span id="hint-text"></span>
+                    </div>
+                </div>
+
+                <!-- 4 variante de răspuns -->
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Populat din JS -->
+                </div>
+
+                <!-- Feedback instant & Explicație pas cu pas -->
+                <div id="feedback-box" class="hidden rounded-2xl p-5 border-2 space-y-3 animate-pop">
+                    <div class="flex items-center gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0"></div>
+                        <div>
+                            <div id="feedback-title" class="font-display font-bold text-lg sm:text-xl"></div>
+                            <div id="feedback-subtitle" class="text-sm font-medium"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/85 border border-black/10 text-sm sm:text-base text-slate-800">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block mb-1">Explicație pas cu pas:</span>
+                        <span id="feedback-explain"></span>
+                    </div>
+                    <div class="flex justify-end pt-1">
+                        <button id="next-btn" onclick="nextExercise()" class="btn-3d px-6 py-3 rounded-xl bg-slate-900 text-white font-display font-bold flex items-center gap-2 shadow-md">
+                            <span id="next-btn-label">Exercițiul următor</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ECRAN 3: FINAL DE MISIUNE / PROVOCARE
+        ====================================================== -->
+        <section id="view-complete" class="hidden max-w-xl mx-auto animate-pop">
+            <div class="bright-card rounded-3xl p-8 text-center space-y-6">
+                <div class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 flex items-center justify-center shadow-xl shadow-amber-200 text-5xl">
+                    🎉
+                </div>
+                <div class="space-y-2">
+                    <div class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Felicitări!</div>
+                    <h2 id="complete-title" class="font-display text-3xl font-bold text-slate-900">Misiune finalizată!</h2>
+                    <p id="complete-subtitle" class="text-slate-600 text-base"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                        <div class="text-xs font-bold uppercase text-emerald-700">Scor sesiune</div>
+                        <div id="complete-score" class="font-display text-3xl font-bold text-emerald-600 mt-1">10 / 10</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200">
+                        <div class="text-xs font-bold uppercase text-amber-700">Stele câștigate</div>
+                        <div id="complete-stars" class="font-display text-3xl font-bold text-amber-600 mt-1">+20 ⭐</div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="showDiploma()" class="btn-3d flex-1 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-display font-bold shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        Vezi Diploma
+                    </button>
+                    <button onclick="showDashboard()" class="btn-3d flex-1 py-3 rounded-2xl bg-white border-2 border-slate-200 text-slate-800 font-bold">
+                        Înapoi la Hartă
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ECRAN 4: DIPLOMĂ / RAPORT DE MISIUNE PRINTABIL
+        ====================================================== -->
+        <section id="view-diploma" class="hidden max-w-3xl mx-auto space-y-6 animate-pop">
+            <div class="print-diploma bright-card rounded-3xl p-6 sm:p-10 border-4 border-indigo-400/70 space-y-6">
+                <div class="text-center space-y-3 pb-6 border-b-2 border-dashed border-indigo-200">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 via-orange-400 to-fuchsia-500 flex items-center justify-center shadow-xl shadow-amber-200 text-4xl">
+                        🏆
+                    </div>
+                    <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-indigo-600">
+                        Certificat Oficial • Clasa a VII-a
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                        Diplomă de Excelență
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
+                        Se acordă elevului/elevei <span id="diploma-name" class="font-display font-bold text-indigo-700 underline decoration-amber-400 decoration-4 underline-offset-4">Campion</span> pentru rezultatele obținute la <strong class="text-slate-900">Academia lui Pitagora: Clasa a VII-a</strong>!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center">
+                        <div class="text-xs font-bold uppercase text-amber-700">Stele</div>
+                        <div id="diploma-stars" class="font-display text-2xl sm:text-3xl font-bold text-amber-600 mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center">
+                        <div class="text-xs font-bold uppercase text-emerald-700">Reușită</div>
+                        <div id="diploma-pct" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">0%</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-center">
+                        <div class="text-xs font-bold uppercase text-indigo-700">Serie Max.</div>
+                        <div id="diploma-streak" class="font-display text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">0</div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Punctaj pe fiecare din cele 6 misiuni</h3>
+                    <div id="diploma-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Populat din JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-indigo-100 flex flex-wrap justify-between items-center text-xs font-semibold text-slate-500 gap-2">
+                    <span>Data: <span id="diploma-date"></span></span>
+                    <span>Academia lui Pitagora • Radicali & Geometrie</span>
+                </div>
+            </div>
+
+            <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="window.print()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-display font-bold shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
+                    <i data-lucide="printer" class="w-5 h-5"></i>
+                    Printează / Salvează PDF
+                </button>
+                <button onclick="showDashboard()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white border-2 border-slate-200 text-slate-800 font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    Înapoi la Hartă
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal confirmare resetare -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bright-card rounded-3xl p-6 max-w-sm w-full text-center space-y-4 animate-pop">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900">Resetezi progresul?</h3>
+            <p class="text-sm text-slate-600">Toate stelele, seriile și exercițiile rezolvate vor fi șterse definitiv pentru a putea începe de la zero.</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">Anulează</button>
+                <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-md transition">Da, resetează</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. CELE 6 MISIUNI × 10 EXERCIȚII = 60 EXERCIȚII VERIFICATE
+              Cheie localStorage: academia_lui_pitagora_v7_save
+        ========================================================= */
+        const STORAGE_KEY = 'academia_lui_pitagora_v7_save';
+
+        const MISSIONS = [
+            // ---------------- ALGEBRĂ ----------------
+            {
+                id: 1,
+                category: 'algebra',
+                title: 'Adunări și scăderi cu radicali',
+                subtitle: 'Radicali asemenea și scoaterea factorilor',
+                emoji: '➕',
+                gradient: 'from-blue-500 to-indigo-600',
+                barColor: 'bg-gradient-to-r from-blue-500 to-indigo-600',
+                badgeClass: 'bg-indigo-100 text-indigo-700',
+                borderHover: 'hover:border-indigo-400',
+                exercises: [
+                    { topic: 'Radicali asemenea', prompt: 'Calculează:', expr: '3√2 + 5√2 = ?', hint: 'Adună coeficienții din fața lui √2.', options: ['8√2', '8√4', '15√2', '2√2'], correct: 0, explain: 'Fiind radicali asemenea, adunăm coeficienții: (3 + 5)√2 = 8√2.' },
+                    { topic: 'Radicali asemenea', prompt: 'Calculează:', expr: '7√3 − 2√3 = ?', hint: 'Scade 2 din 7 și păstrează √3.', options: ['5', '9√3', '5√3', '5√0'], correct: 2, explain: '(7 − 2)√3 = 5√3.' },
+                    { topic: 'Scoaterea factorilor', prompt: 'Calculează:', expr: '√12 + √27 = ?', hint: 'Scrie √12 = 2√3 și √27 = 3√3.', options: ['√39', '5√3', '6√3', '5√6'], correct: 1, explain: '√12 = √(4·3) = 2√3, √27 = √(9·3) = 3√3. Suma este 2√3 + 3√3 = 5√3.' },
+                    { topic: 'Scoaterea factorilor', prompt: 'Calculează:', expr: '√50 − √18 = ?', hint: '√50 = 5√2 și √18 = 3√2.', options: ['√32', '2√2', '8√2', '4√2'], correct: 1, explain: '5√2 − 3√2 = 2√2.' },
+                    { topic: 'Expresie cu 3 termeni', prompt: 'Calculează:', expr: '√8 + √32 − √2 = ?', hint: '√8 = 2√2 și √32 = 4√2.', options: ['5√2', '6√2', '7√2', '3√2'], correct: 0, explain: '2√2 + 4√2 − 1√2 = (2 + 4 − 1)√2 = 5√2.' },
+                    { topic: 'Scoaterea factorilor', prompt: 'Calculează:', expr: '2√20 + √45 = ?', hint: '√20 = 2√5, deci 2√20 = 4√5. Iar √45 = 3√5.', options: ['5√5', '6√5', '7√5', '3√65'], correct: 2, explain: '2·(2√5) + 3√5 = 4√5 + 3√5 = 7√5.' },
+                    { topic: 'Scoaterea factorilor', prompt: 'Calculează:', expr: '√75 − √48 = ?', hint: '√75 = 5√3 și √48 = 4√3.', options: ['√27', '√3', '2√3', '9√3'], correct: 1, explain: '5√3 − 4√3 = √3.' },
+                    { topic: 'Coeficienți negativi', prompt: 'Calculează:', expr: '4√7 − 9√7 + 2√7 = ?', hint: 'Calculează 4 − 9 + 2.', options: ['3√7', '−3√7', '−7√7', '−5√7'], correct: 1, explain: '(4 − 9 + 2)√7 = (−5 + 2)√7 = −3√7.' },
+                    { topic: 'Scoaterea factorilor', prompt: 'Calculează:', expr: '√128 − √50 = ?', hint: '128 = 64 · 2 și 50 = 25 · 2.', options: ['3√2', '4√2', '2√2', '√78'], correct: 0, explain: '8√2 − 5√2 = 3√2.' },
+                    { topic: 'Expresie complexă', prompt: 'Calculează:', expr: '3√12 − 2√27 + √75 = ?', hint: '3·2√3 − 2·3√3 + 5√3.', options: ['3√3', '5√3', '6√3', '7√3'], correct: 1, explain: '6√3 − 6√3 + 5√3 = 5√3.' }
+                ]
+            },
+            {
+                id: 2,
+                category: 'algebra',
+                title: 'Înmulțiri și împărțiri cu radicali',
+                subtitle: 'Regulile √a·√b și √a:√b',
+                emoji: '✖️',
+                gradient: 'from-emerald-400 to-teal-600',
+                barColor: 'bg-gradient-to-r from-emerald-400 to-teal-600',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                borderHover: 'hover:border-emerald-400',
+                exercises: [
+                    { topic: 'Înmulțire radicali', prompt: 'Calculează:', expr: '√2 · √8 = ?', hint: 'Folosește √a · √b = √(a · b).', options: ['2', '4', '8', '√10'], correct: 1, explain: '√(2 · 8) = √16 = 4.' },
+                    { topic: 'Înmulțire radicali', prompt: 'Calculează:', expr: '√3 · √12 = ?', hint: 'Înmulțește sub radical: 3 · 12 = 36.', options: ['6', '9', '12', '3√6'], correct: 0, explain: '√(3 · 12) = √36 = 6.' },
+                    { topic: 'Înmulțire cu coeficienți', prompt: 'Calculează:', expr: '2√5 · 3√5 = ?', hint: 'Înmulțește coeficienții între ei și radicalii între ei.', options: ['6√5', '15', '30', '25'], correct: 2, explain: '(2 · 3) · (√5 · √5) = 6 · 5 = 30.' },
+                    { topic: 'Împărțire radicali', prompt: 'Calculează:', expr: '√18 : √2 = ?', hint: 'Împarte sub radical: 18 : 2 = 9.', options: ['3', '6', '9', '√16'], correct: 0, explain: '√(18 : 2) = √9 = 3.' },
+                    { topic: 'Împărțire radicali', prompt: 'Calculează:', expr: '√75 : √3 = ?', hint: '75 : 3 = 25.', options: ['5', '15', '25', '√72'], correct: 0, explain: '√(75 : 3) = √25 = 5.' },
+                    { topic: 'Înmulțire cu coeficienți', prompt: 'Calculează:', expr: '(2√3) · (5√2) = ?', hint: '2 · 5 = 10, iar √3 · √2 = √6.', options: ['7√6', '10√5', '10√6', '6√10'], correct: 2, explain: '(2 · 5) · √(3 · 2) = 10√6.' },
+                    { topic: 'Împărțire cu coeficienți', prompt: 'Calculează:', expr: '(6√10) : (2√5) = ?', hint: '6 : 2 = 3 și √10 : √5 = √2.', options: ['3√2', '4√2', '3√5', '6√2'], correct: 0, explain: '(6 : 2) · √(10 : 5) = 3√2.' },
+                    { topic: 'Înmulțire radicali', prompt: 'Calculează:', expr: '√5 · √20 = ?', hint: '5 · 20 = 100.', options: ['5√4', '10', '20', '25'], correct: 1, explain: '√(5 · 20) = √100 = 10.' },
+                    { topic: 'Împărțire radicali', prompt: 'Calculează:', expr: '√48 : √12 = ?', hint: '48 : 12 = 4.', options: ['2', '4', '√36', '12'], correct: 0, explain: '√(48 : 12) = √4 = 2.' },
+                    { topic: 'Distributivitate', prompt: 'Calculează:', expr: '√2 · (√2 + √8) = ?', hint: 'Desfă paranteza: √2·√2 + √2·√8.', options: ['4', '6', '8', '2√10'], correct: 1, explain: '√4 + √16 = 2 + 4 = 6.' }
+                ]
+            },
+            {
+                id: 3,
+                category: 'algebra',
+                title: 'Ridicarea la putere',
+                subtitle: 'Pătrate, cuburi și puteri ale radicalilor',
+                emoji: '⚡',
+                gradient: 'from-violet-500 to-purple-600',
+                barColor: 'bg-gradient-to-r from-violet-500 to-purple-600',
+                badgeClass: 'bg-violet-100 text-violet-700',
+                borderHover: 'hover:border-violet-400',
+                exercises: [
+                    { topic: 'Pătratul unui radical', prompt: 'Calculează:', expr: '(√5)² = ?', hint: 'Ridicarea la pătrat anulează radicalul.', options: ['5', '10', '25', '√10'], correct: 0, explain: '(√a)² = a, deci (√5)² = 5.' },
+                    { topic: 'Pătrat cu coeficient', prompt: 'Calculează:', expr: '(2√3)² = ?', hint: 'Ridică la pătrat și pe 2 și pe √3: 2² · (√3)².', options: ['6', '12', '18', '36'], correct: 1, explain: '2² · (√3)² = 4 · 3 = 12.' },
+                    { topic: 'Pătrat cu coeficient', prompt: 'Calculează:', expr: '(3√2)² = ?', hint: '3² · (√2)² = 9 · 2.', options: ['6', '12', '18', '36'], correct: 2, explain: '9 · 2 = 18.' },
+                    { topic: 'Cubul unui radical', prompt: 'Calculează:', expr: '(√2)³ = ?', hint: 'Scrie ca (√2)² · √2.', options: ['2', '2√2', '4', '4√2'], correct: 1, explain: '(√2)³ = (√2)² · √2 = 2√2.' },
+                    { topic: 'Puterea a 4-a', prompt: 'Calculează:', expr: '(√2)⁴ = ?', hint: 'Grupează: ((√2)²)².', options: ['2', '4', '8', '16'], correct: 1, explain: '((√2)²)² = 2² = 4.' },
+                    { topic: 'Puterea a 4-a', prompt: 'Calculează:', expr: '(√3)⁴ = ?', hint: '((√3)²)² = 3².', options: ['3', '6', '9', '27'], correct: 2, explain: '((√3)²)² = 3² = 9.' },
+                    { topic: 'Bază negativă', prompt: 'Calculează:', expr: '(−√7)² = ?', hint: 'Minus la pătrat devine plus!', options: ['−7', '7', '14', '−49'], correct: 1, explain: '(−√7) · (−√7) = +7.' },
+                    { topic: 'Diferență de pătrate', prompt: 'Calculează:', expr: '(2√5)² − (√10)² = ?', hint: 'Calculează fiecare pătrat, apoi scade.', options: ['10', '15', '20', '30'], correct: 0, explain: '4·5 − 10 = 20 − 10 = 10.' },
+                    { topic: 'Cubul unui radical', prompt: 'Calculează:', expr: '(√3)³ = ?', hint: '(√3)² · √3.', options: ['3', '3√3', '9', '9√3'], correct: 1, explain: '(√3)³ = 3 · √3 = 3√3.' },
+                    { topic: 'Pătrat cu coeficient', prompt: 'Calculează:', expr: '(3√5)² = ?', hint: '3² · (√5)² = 9 · 5.', options: ['15', '25', '45', '75'], correct: 2, explain: '9 · 5 = 45.' }
+                ]
+            },
+
+            // ---------------- GEOMETRIE ----------------
+            {
+                id: 4,
+                category: 'geometry',
+                title: 'Teorema lui Pitagora',
+                subtitle: 'Calculul ipotenuzei și al catetelor',
+                emoji: '📐',
+                gradient: 'from-rose-400 to-pink-600',
+                barColor: 'bg-gradient-to-r from-rose-400 to-pink-600',
+                badgeClass: 'bg-rose-100 text-rose-700',
+                borderHover: 'hover:border-rose-400',
+                exercises: [
+                    { topic: 'Aflarea ipotenuzei', prompt: 'Într-un triunghi dreptunghic, catetele au 3 cm și 4 cm. Află ipotenuza:', expr: 'c₁ = 3, c₂ = 4 ⇒ ip = ?', hint: 'ip² = 3² + 4².', options: ['5 cm', '6 cm', '7 cm', '√7 cm'], correct: 0, explain: 'ip² = 9 + 16 = 25 ⇒ ip = √25 = 5 cm.' },
+                    { topic: 'Aflarea ipotenuzei', prompt: 'Catetele au lungimile 6 cm și 8 cm. Află ipotenuza:', expr: 'ip² = 6² + 8²', hint: '36 + 64 = 100.', options: ['10 cm', '12 cm', '14 cm', '9 cm'], correct: 0, explain: 'ip² = 36 + 64 = 100 ⇒ ip = 10 cm.' },
+                    { topic: 'Aflarea unei catete', prompt: 'Ipotenuza este 13 cm, iar o catetă este 5 cm. Află cealaltă catetă:', expr: 'c² = 13² − 5²', hint: '169 − 25 = 144.', options: ['8 cm', '10 cm', '12 cm', '14 cm'], correct: 2, explain: 'c² = 169 − 25 = 144 ⇒ c = 12 cm.' },
+                    { topic: 'Aflarea ipotenuzei', prompt: 'Catetele au 9 cm și 12 cm. Află ipotenuza:', expr: 'ip² = 9² + 12²', hint: '81 + 144 = 225.', options: ['15 cm', '16 cm', '18 cm', '21 cm'], correct: 0, explain: 'ip² = 81 + 144 = 225 ⇒ ip = 15 cm.' },
+                    { topic: 'Aflarea unei catete', prompt: 'Ipotenuza are 25 cm și o catetă are 7 cm. Află cealaltă catetă:', expr: 'c² = 25² − 7²', hint: '625 − 49 = 576.', options: ['18 cm', '20 cm', '22 cm', '24 cm'], correct: 3, explain: 'c² = 625 − 49 = 576 ⇒ c = 24 cm.' },
+                    { topic: 'Dreptunghic isoscel', prompt: 'Catetele unui triunghi dreptunghic isoscel au câte 5 cm. Află ipotenuza:', expr: 'ip² = 5² + 5²', hint: 'ip = c√2.', options: ['5√2 cm', '10 cm', '25 cm', '5√3 cm'], correct: 0, explain: 'ip² = 25 + 25 = 50 ⇒ ip = √50 = 5√2 cm.' },
+                    { topic: 'Aflarea unei catete', prompt: 'Ipotenuza este 10 cm și o catetă este 6 cm. Află cealaltă catetă:', expr: 'c² = 10² − 6²', hint: '100 − 36 = 64.', options: ['4 cm', '6 cm', '8 cm', '9 cm'], correct: 2, explain: 'c² = 100 − 36 = 64 ⇒ c = 8 cm.' },
+                    { topic: 'Aflarea ipotenuzei', prompt: 'Catetele au 8 cm și 15 cm. Află ipotenuza:', expr: 'ip² = 8² + 15²', hint: '64 + 225 = 289.', options: ['16 cm', '17 cm', '19 cm', '23 cm'], correct: 1, explain: 'ip² = 64 + 225 = 289 ⇒ ip = 17 cm.' },
+                    { topic: 'Aflarea unei catete', prompt: 'Ipotenuza este 20 cm și o catetă este 12 cm. Află cealaltă catetă:', expr: 'c² = 20² − 12²', hint: '400 − 144 = 256.', options: ['14 cm', '15 cm', '16 cm', '18 cm'], correct: 2, explain: 'c² = 400 − 144 = 256 ⇒ c = 16 cm.' },
+                    { topic: 'Dreptunghic isoscel', prompt: 'Într-un triunghi dreptunghic isoscel, cateta are 4 cm. Află ipotenuza:', expr: 'ip² = 4² + 4²', hint: '√32 = 4√2.', options: ['4√2 cm', '4√3 cm', '8 cm', '2√2 cm'], correct: 0, explain: 'ip² = 16 + 16 = 32 ⇒ ip = 4√2 cm.' }
+                ]
+            },
+            {
+                id: 5,
+                category: 'geometry',
+                title: 'Înălțimea & Cateta',
+                subtitle: 'Proiecții pe ipotenuză (h² = BD·DC, c² = p·ip)',
+                emoji: '📏',
+                gradient: 'from-amber-400 to-orange-500',
+                barColor: 'bg-gradient-to-r from-amber-400 to-orange-500',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                borderHover: 'hover:border-amber-400',
+                exercises: [
+                    { topic: 'Teorema înălțimii', prompt: 'În ΔABC dreptunghic (∠A=90°), AD⊥BC, BD = 4 cm, DC = 9 cm. Află AD:', expr: 'AD² = BD · DC', hint: 'AD = √(4 · 9).', options: ['5 cm', '6 cm', '6,5 cm', '13 cm'], correct: 1, explain: 'AD² = 4 · 9 = 36 ⇒ AD = 6 cm.' },
+                    { topic: 'Teorema înălțimii', prompt: 'Dacă BD = 2 cm și DC = 8 cm, află înălțimea AD:', expr: 'AD² = 2 · 8', hint: '√16 = 4.', options: ['4 cm', '5 cm', '6 cm', '10 cm'], correct: 0, explain: 'AD² = 16 ⇒ AD = 4 cm.' },
+                    { topic: 'Teorema înălțimii', prompt: 'Dacă BD = 9 cm și DC = 16 cm, află înălțimea AD:', expr: 'AD² = 9 · 16', hint: '√(9 · 16) = 3 · 4.', options: ['10 cm', '12 cm', '14 cm', '25 cm'], correct: 1, explain: 'AD = 3 · 4 = 12 cm.' },
+                    { topic: 'Teorema catetei', prompt: 'Dacă proiecția BD = 4 cm și ipotenuza BC = 9 cm, află cateta AB:', expr: 'AB² = BD · BC', hint: 'AB = √(4 · 9).', options: ['5 cm', '6 cm', '7 cm', '13 cm'], correct: 1, explain: 'AB² = 4 · 9 = 36 ⇒ AB = 6 cm.' },
+                    { topic: 'Teorema catetei', prompt: 'Dacă proiecția DC = 16 cm și ipotenuza BC = 25 cm, află cateta AC:', expr: 'AC² = DC · BC', hint: 'AC = √(16 · 25) = 4 · 5.', options: ['15 cm', '18 cm', '20 cm', '21 cm'], correct: 2, explain: 'AC = 4 · 5 = 20 cm.' },
+                    { topic: 'Aflarea unei proiecții', prompt: 'Dacă AD = 6 cm și BD = 3 cm, află cealaltă proiecție DC:', expr: 'AD² = BD · DC ⇒ 36 = 3 · DC', hint: 'Împarte 36 la 3.', options: ['9 cm', '10 cm', '12 cm', '18 cm'], correct: 2, explain: 'DC = 36 : 3 = 12 cm.' },
+                    { topic: 'Aflarea ipotenuzei', prompt: 'Dacă AB = 10 cm și proiecția BD = 5 cm, află ipotenuza BC:', expr: 'AB² = BD · BC ⇒ 100 = 5 · BC', hint: 'BC = 100 : 5.', options: ['15 cm', '20 cm', '25 cm', '50 cm'], correct: 1, explain: 'BC = 100 : 5 = 20 cm.' },
+                    { topic: 'Teorema înălțimii', prompt: 'Dacă BD = 3 cm și DC = 12 cm, află înălțimea AD:', expr: 'AD² = 3 · 12', hint: '√36 = 6.', options: ['6 cm', '7 cm', '8 cm', '9 cm'], correct: 0, explain: 'AD² = 36 ⇒ AD = 6 cm.' },
+                    { topic: 'Teorema catetei', prompt: 'Dacă BD = 1 cm și DC = 3 cm (deci BC = 4 cm), află cateta AB:', expr: 'AB² = BD · BC = 1 · 4', hint: 'Nu uita: ipotenuza BC = BD + DC.', options: ['1 cm', '2 cm', '3 cm', '√3 cm'], correct: 1, explain: 'AB² = 1 · 4 = 4 ⇒ AB = 2 cm.' },
+                    { topic: 'Teorema înălțimii (cu catetele)', prompt: 'Catetele sunt 3 cm și 4 cm, ipotenuza 5 cm. Află înălțimea h:', expr: 'h = (c₁ · c₂) / ip', hint: 'Înmulțește catetele și împarte la ipotenuză.', options: ['2 cm', '2,4 cm', '2,5 cm', '3,5 cm'], correct: 1, explain: 'h = (3 · 4) / 5 = 12 / 5 = 2,4 cm.' }
+                ]
+            },
+            {
+                id: 6,
+                category: 'geometry',
+                title: 'Trigonometrie',
+                subtitle: 'sin, cos, tg, ctg pentru 30°, 45°, 60°',
+                emoji: '🎯',
+                gradient: 'from-cyan-400 to-blue-600',
+                barColor: 'bg-gradient-to-r from-cyan-400 to-blue-600',
+                badgeClass: 'bg-cyan-100 text-cyan-800',
+                borderHover: 'hover:border-cyan-400',
+                exercises: [
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui sin 30°?', expr: 'sin 30° = ?', hint: 'Este cel mai simplu raport (cateta opusă / ipotenuză).', options: ['<span class="frac"><span class="num">1</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√2</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√3</span><span class="den">2</span></span>', '1'], correct: 0, explain: 'sin 30° = 1/2 (și este egal cu cos 60°).' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui cos 60°?', expr: 'cos 60° = ?', hint: 'cos 60° = sin 30°.', options: ['<span class="frac"><span class="num">1</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√3</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√2</span><span class="den">2</span></span>', '√3'], correct: 0, explain: 'cos 60° = 1/2.' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui tg 45°?', expr: 'tg 45° = ?', hint: 'Într-un triunghi dreptunghic isoscel, catetele sunt egale.', options: ['0', '<span class="frac"><span class="num">√2</span><span class="den">2</span></span>', '1', '√3'], correct: 2, explain: 'tg 45° = sin 45° / cos 45° = 1.' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui sin 60°?', expr: 'sin 60° = ?', hint: 'Este cea mai mare valoare dintre 1/2, √2/2 și √3/2.', options: ['<span class="frac"><span class="num">1</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√2</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√3</span><span class="den">2</span></span>', '√3'], correct: 2, explain: 'sin 60° = √3/2.' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui cos 45°?', expr: 'cos 45° = ?', hint: 'La 45°, sinusul și cosinusul sunt egale.', options: ['<span class="frac"><span class="num">1</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√2</span><span class="den">2</span></span>', '<span class="frac"><span class="num">√3</span><span class="den">2</span></span>', '1'], correct: 1, explain: 'cos 45° = sin 45° = √2/2.' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui tg 60°?', expr: 'tg 60° = ?', hint: 'sin 60° / cos 60° = (√3/2) : (1/2).', options: ['<span class="frac"><span class="num">√3</span><span class="den">3</span></span>', '1', '√2', '√3'], correct: 3, explain: 'tg 60° = √3.' },
+                    { topic: 'Valori uzuale', prompt: 'Care este valoarea lui ctg 45°?', expr: 'ctg 45° = ?', hint: 'cos 45° / sin 45°.', options: ['0', '1', '√2', '√3'], correct: 1, explain: 'ctg 45° = 1.' },
+                    { topic: 'Aplicare în Δ dreptunghic', prompt: 'În ΔABC (∠A=90°), ipotenuza BC = 10 cm și ∠B = 30°. Află cateta opusă AC:', expr: 'sin 30° = AC / BC', hint: 'Cateta opusă unghiului de 30° este jumătate din ipotenuză.', options: ['5 cm', '5√2 cm', '5√3 cm', '20 cm'], correct: 0, explain: 'AC = BC · sin 30° = 10 · 1/2 = 5 cm.' },
+                    { topic: 'Aplicare în Δ dreptunghic', prompt: 'Într-un Δ dreptunghic, cateta opusă unghiului x este 6 cm și ipotenuza este 12 cm. Cât este ∠x?', expr: 'sin x = 6 / 12 = 1/2', hint: 'Ce unghi ascuțit are sinusul 1/2?', options: ['30°', '45°', '60°', '90°'], correct: 0, explain: 'sin x = 1/2 ⇒ x = 30°.' },
+                    { topic: 'Formula fundamentală', prompt: 'Calculează valoarea expresiei:', expr: 'sin² 45° + cos² 45° = ?', hint: 'sin² α + cos² α = 1.', options: ['0', '<span class="frac"><span class="num">1</span><span class="den">2</span></span>', '1', '2'], correct: 2, explain: '(√2/2)² + (√2/2)² = 2/4 + 2/4 = 1.' }
+                ]
+            }
+        ];
+
+        /* =========================================================
+           2. STARE & SALVARE AUTOMATĂ ÎN localStorage
+        ========================================================= */
+        const defaultState = () => ({
+            playerName: '',
+            stars: 0,
+            streak: 0,
+            maxStreak: 0,
+            lastMissionId: 1,
+            solved: { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
+        });
+
+        let state = loadState();
+        let activeQueue = []; // [{ missionId, exIndex }]
+        let queuePos = 0;
+        let currentModeLabel = '';
+        let currentModeGradient = '';
+        let currentBarColor = '';
+        let isAnswered = false;
+        let sessionCorrect = 0;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultState();
+                const parsed = JSON.parse(raw);
+                return { ...defaultState(), ...parsed, solved: { ...defaultState().solved, ...(parsed.solved || {}) } };
+            } catch (e) {
+                return defaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function getTotalSolved() {
+            return Object.values(state.solved).reduce((sum, arr) => sum + arr.length, 0);
+        }
+
+        function getCompletedMissionsCount() {
+            return MISSIONS.filter(m => (state.solved[m.id] || []).length >= 10).length;
+        }
+
+        /* =========================================================
+           3. EFECT DE CONFETTI (Canvas)
+        ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cctx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function fireConfetti(count = 55) {
+            const colors = ['#f43f5e', '#f59e0b', '#10b981', '#06b6d4', '#8b5cf6', '#ec4899', '#3b82f6'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -15 - Math.random() * 80,
+                    w: 7 + Math.random() * 7,
+                    h: 5 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: 3 + Math.random() * 5,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vrot;
+                if (p.y > confettiCanvas.height * 0.75) p.alpha -= 0.025;
+                cctx.save();
+                cctx.globalAlpha = Math.max(0, p.alpha);
+                cctx.translate(p.x, p.y);
+                cctx.rotate((p.rot * Math.PI) / 180);
+                cctx.fillStyle = p.color;
+                cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cctx.restore();
+            });
+            confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 20);
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+                cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        /* =========================================================
+           4. NAVIGARE & RANDARE
+        ========================================================= */
+        function switchView(id) {
+            ['view-dashboard', 'view-quiz', 'view-complete', 'view-diploma'].forEach(v => {
+                document.getElementById(v).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-stars').textContent = state.stars;
+            document.getElementById('hud-streak').textContent = state.streak;
+        }
+
+        function updatePlayerName(val) {
+            state.playerName = val.trim();
+            saveState();
+        }
+
+        function renderMissionCard(m) {
+            const count = (state.solved[m.id] || []).length;
+            const isDone = count >= 10;
+            const pct = Math.round((count / 10) * 100);
+            return `
+            <button onclick="startMission(${m.id})" class="group text-left bright-card rounded-3xl p-5 border-2 border-white ${m.borderHover} hover:-translate-y-1.5 transition-all duration-200 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${m.gradient} flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition">
+                            ${m.emoji}
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-emerald-500 text-white shadow-sm' : m.badgeClass}">
+                            ${isDone ? 'Finalizată! ✓' : `Misiunea ${m.id}`}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">${m.title}</h3>
+                        <p class="text-xs font-medium text-slate-500 mt-1">${m.subtitle}</p>
+                    </div>
+                </div>
+                <div class="space-y-1.5 pt-1">
+                    <div class="flex justify-between text-xs font-bold text-slate-600">
+                        <span>${count} / 10</span>
+                        <span class="text-amber-600">⭐ ${count * 2}</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full ${m.barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            </button>`;
+        }
+
+        function showDashboard() {
+            updateHUD();
+            document.getElementById('player-name-input').value = state.playerName;
+
+            const totalSolved = getTotalSolved();
+            const pct = Math.round((totalSolved / 60) * 100);
+            const doneMissions = getCompletedMissionsCount();
+
+            document.getElementById('overall-pct').textContent = `${pct}%`;
+            document.getElementById('overall-bar').style.width = `${pct}%`;
+            document.getElementById('overall-solved').textContent = `${totalSolved} / 60`;
+            document.getElementById('overall-missions').textContent = `${doneMissions} / 6`;
+
+            const banner = document.getElementById('welcome-back-banner');
+            if (totalSolved > 0 || state.playerName) {
+                banner.classList.remove('hidden');
+                const who = state.playerName ? `, ${state.playerName}` : '';
+                document.getElementById('welcome-back-title').textContent = `Bine ai revenit${who}! Progresul tău este salvat.`;
+                document.getElementById('welcome-back-sub').textContent = `Ai rezolvat deja ${totalSolved} din 60 de exerciții și ai ${state.stars} stele.`;
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            document.getElementById('algebra-grid').innerHTML = MISSIONS.filter(m => m.category === 'algebra').map(renderMissionCard).join('');
+            document.getElementById('geometry-grid').innerHTML = MISSIONS.filter(m => m.category === 'geometry').map(renderMissionCard).join('');
+
+            switchView('view-dashboard');
+        }
+
+        function continueWhereLeftOff() {
+            startMission(state.lastMissionId || 1);
+        }
+
+        function startMission(missionId) {
+            const m = MISSIONS.find(x => x.id === missionId);
+            state.lastMissionId = missionId;
+            saveState();
+
+            activeQueue = m.exercises.map((_, idx) => ({ missionId, exIndex: idx }));
+            const solvedArr = state.solved[missionId] || [];
+            const firstUnsolved = activeQueue.findIndex(item => !solvedArr.includes(item.exIndex));
+            queuePos = firstUnsolved !== -1 ? firstUnsolved : 0;
+            sessionCorrect = 0;
+
+            currentModeLabel = `${m.emoji} ${m.title}`;
+            currentModeGradient = m.gradient;
+            currentBarColor = m.barColor;
+
+            renderExercise();
+            switchView('view-quiz');
+        }
+
+        function startFullMission() {
+            activeQueue = [];
+            MISSIONS.forEach(m => {
+                m.exercises.forEach((_, idx) => activeQueue.push({ missionId: m.id, exIndex: idx }));
+            });
+            queuePos = 0;
+            sessionCorrect = 0;
+            currentModeLabel = '🚀 Misiunea Completă (60 ex.)';
+            currentModeGradient = 'from-indigo-500 to-purple-600';
+            currentBarColor = 'bg-gradient-to-r from-indigo-500 to-fuchsia-500';
+            renderExercise();
+            switchView('view-quiz');
+        }
+
+        function startRandomChallenge() {
+            const pool = [];
+            MISSIONS.forEach(m => {
+                m.exercises.forEach((_, idx) => pool.push({ missionId: m.id, exIndex: idx }));
+            });
+            // Amestecare Fisher-Yates
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            activeQueue = pool.slice(0, 10);
+            queuePos = 0;
+            sessionCorrect = 0;
+            currentModeLabel = '🎲 Provocare Aleatorie';
+            currentModeGradient = 'from-amber-400 to-orange-500';
+            currentBarColor = 'bg-gradient-to-r from-amber-400 to-orange-500';
+            renderExercise();
+            switchView('view-quiz');
+        }
+
+        function renderExercise() {
+            const { missionId, exIndex } = activeQueue[queuePos];
+            const mission = MISSIONS.find(m => m.id === missionId);
+            const ex = mission.exercises[exIndex];
+            isAnswered = false;
+
+            const badge = document.getElementById('quiz-mission-badge');
+            badge.className = `px-3.5 py-1.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-sm bg-gradient-to-r ${currentModeGradient}`;
+            badge.textContent = currentModeLabel;
+
+            const total = activeQueue.length;
+            document.getElementById('quiz-counter').textContent = `Exercițiul ${queuePos + 1} / ${total}`;
+
+            const bar = document.getElementById('quiz-progress-bar');
+            bar.className = `h-full rounded-full transition-all duration-300 ${currentBarColor}`;
+            bar.style.width = `${((queuePos + 1) / total) * 100}%`;
+
+            document.getElementById('quiz-topic').textContent = `${mission.category === 'algebra' ? 'ALGEBRĂ' : 'GEOMETRIE'} • ${ex.topic}`;
+            document.getElementById('quiz-prompt').textContent = ex.prompt;
+            document.getElementById('quiz-expression').innerHTML = ex.expr;
+
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-text').innerHTML = ex.hint;
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('options-grid').innerHTML = ex.options.map((opt, idx) => `
+                <button id="opt-${idx}" onclick="selectOption(${idx})"
+                    class="btn-3d w-full text-left p-4 rounded-2xl bg-white border-2 border-indigo-100 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800 font-bold text-base sm:text-lg flex items-center gap-3 shadow-sm transition">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span class="flex-1">${opt}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('next-btn-label').textContent = queuePos === total - 1 ? 'Vezi rezultatul' : 'Exercițiul următor';
+            lucide.createIcons();
+        }
+
+        function toggleHint() {
+            document.getElementById('hint-box').classList.toggle('hidden');
+        }
+
+        function selectOption(chosenIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const { missionId, exIndex } = activeQueue[queuePos];
+            const mission = MISSIONS.find(m => m.id === missionId);
+            const ex = mission.exercises[exIndex];
+            const isCorrect = chosenIdx === ex.correct;
+
+            ex.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                if (idx === ex.correct) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold text-base sm:text-lg flex items-center gap-3 shadow-sm';
+                } else if (idx === chosenIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-rose-900 font-bold text-base sm:text-lg flex items-center gap-3 shadow-sm';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-400 font-semibold text-base sm:text-lg flex items-center gap-3 opacity-70';
+                }
+            });
+
+            const box = document.getElementById('feedback-box');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const sub = document.getElementById('feedback-subtitle');
+
+            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+            if (isCorrect) {
+                sessionCorrect++;
+                if (!state.solved[missionId].includes(exIndex)) {
+                    state.solved[missionId].push(exIndex);
+                    state.stars += 2;
+                }
+                state.streak += 1;
+                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+                saveState();
+                updateHUD();
+
+                box.classList.add('bg-emerald-50', 'border-emerald-300');
+                icon.className = 'w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-emerald-500 text-white shadow-md';
+                icon.innerHTML = '<i data-lucide="check" class="w-6 h-6 stroke-[3]"></i>';
+                title.className = 'font-display font-bold text-lg sm:text-xl text-emerald-800';
+                title.textContent = 'Excelent! Răspuns corect! +2 stele';
+                sub.className = 'text-sm font-medium text-emerald-700';
+                sub.textContent = state.streak >= 3 ? `Serie grozavă: ${state.streak} la rând! 🔥` : 'Continuă tot așa!';
+                fireConfetti(45);
+            } else {
+                state.streak = 0;
+                saveState();
+                updateHUD();
+
+                box.classList.add('bg-rose-50', 'border-rose-300');
+                icon.className = 'w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-rose-500 text-white shadow-md';
+                icon.innerHTML = '<i data-lucide="x" class="w-6 h-6 stroke-[3]"></i>';
+                title.className = 'font-display font-bold text-lg sm:text-xl text-rose-800';
+                title.textContent = 'Aproape! Verifică explicația de mai jos';
+                sub.className = 'text-sm font-medium text-rose-700';
+                sub.textContent = 'Varianta corectă este marcată cu verde.';
+            }
+
+            document.getElementById('feedback-explain').innerHTML = ex.explain;
+            lucide.createIcons();
+        }
+
+        function nextExercise() {
+            if (queuePos < activeQueue.length - 1) {
+                queuePos++;
+                renderExercise();
+            } else {
+                const total = activeQueue.length;
+                document.getElementById('complete-title').textContent = 'Sesiune finalizată!';
+                document.getElementById('complete-subtitle').textContent = `Ai răspuns corect la ${sessionCorrect} din ${total} exerciții în această sesiune.`;
+                document.getElementById('complete-score').textContent = `${sessionCorrect} / ${total}`;
+                document.getElementById('complete-stars').textContent = `${sessionCorrect * 2} ⭐`;
+                fireConfetti(90);
+                switchView('view-complete');
+            }
+        }
+
+        /* =========================================================
+           5. DIPLOMĂ & RESETARE
+        ========================================================= */
+        function showDiploma() {
+            const totalSolved = getTotalSolved();
+            const pct = Math.round((totalSolved / 60) * 100);
+
+            document.getElementById('diploma-name').textContent = state.playerName || 'Campion';
+            document.getElementById('diploma-stars').textContent = state.stars;
+            document.getElementById('diploma-pct').textContent = `${pct}%`;
+            document.getElementById('diploma-streak').textContent = state.maxStreak;
+            document.getElementById('diploma-date').textContent = new Date().toLocaleDateString('ro-RO');
+
+            document.getElementById('diploma-breakdown').innerHTML = MISSIONS.map(m => {
+                const count = (state.solved[m.id] || []).length;
+                const mpct = Math.round((count / 10) * 100);
+                return `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-lg shrink-0">${m.emoji}</span>
+                        <span class="font-bold text-xs sm:text-sm text-slate-800 truncate">${m.title}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs sm:text-sm font-bold text-slate-700">${count}/10</span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${mpct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">${mpct}%</span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            switchView('view-diploma');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = defaultState();
+            closeResetModal();
+            showDashboard();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            showDashboard();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
